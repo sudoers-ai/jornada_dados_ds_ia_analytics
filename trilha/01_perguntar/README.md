@@ -36,5 +36,6 @@ Travou? `make gabarito e=1` escreve a resposta pronta em `resolucao.py`.
 <!-- videos:inicio -->
 ## 🎬 Vídeos desta etapa
 
+- [IA  Ensinando Máquinas a Compreender Nossas Intenções](https://www.youtube.com/shorts/e98izH1LUXU) — corte rápido
 - [Texto para SQL usando Inteligência Artificial (LLM)](https://www.youtube.com/watch?v=fPJu9pHw4P8)
 <!-- videos:fim -->
