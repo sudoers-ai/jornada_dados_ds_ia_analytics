@@ -1,5 +1,5 @@
 # sha256 das pecas comuns e da copia fiel dos Dockerfiles - nao editar
-d888721a5117565cf1fc9ca68d08d6ded30b31dfc732f949e7bff2542fd62590  liga.mk
+e8c0c7ef4a9d4aa8f6926474c549c973878ed71ccd663d8422331604ffdf954c  liga.mk
 1d8a1a699e158912bb828aef08baba233e5445cdd8f0575d7011c35ef6395247  checar_familia.py
 be39372bf0a4d9a13ab42f21d0d5c691222187ba0394c6fb85c0797500e37ef7  ferramentas/familia/liga-airflow/Dockerfile
 d04262d1d52be3463cb92f456d56eb392ed67cc9abbc47b20aede531fc8fe4ef  ferramentas/familia/liga-base/Dockerfile
