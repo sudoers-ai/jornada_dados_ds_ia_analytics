@@ -2,7 +2,7 @@
 # Espera os containers ficarem saudaveis antes de rodar qualquer comando.
 set -uo pipefail
 V="\033[92m"; A="\033[93m"; R="\033[91m"; C="\033[90m"; F="\033[0m"
-ALVOS=(ia_analytics_postgres ia_analytics_ollama ia_analytics_jupyter)
+ALVOS=(ds_ia_analytics_postgres ds_ia_analytics_ollama ds_ia_analytics_jupyter)
 LIMITE=300
 estado() {
   local e

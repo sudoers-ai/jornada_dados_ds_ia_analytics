@@ -17,9 +17,9 @@ conferir_porta(){ local nome="$1" porta="$2" container="$3" variavel="$4"
   if docker ps --format '{{.Names}}' 2>/dev/null | grep -qx "$container"; then ok "porta $porta ($nome) em uso pelo próprio $container — já está no ar"
   elif porta_ocupada "$porta"; then erro "porta $porta ($nome) está ocupada por outro programa."; echo "       Abra o .env e troque $variavel=$porta por outra (faixa 9660-9679)."
   else ok "porta $porta livre ($nome)"; fi; }
-conferir_porta "PostgreSQL (o DW)" "$PORTA_POSTGRES" ia_analytics_postgres PORTA_POSTGRES
-conferir_porta "JupyterLab"        "$PORTA_JUPYTER"  ia_analytics_jupyter  PORTA_JUPYTER
-conferir_porta "Ollama (IA local)" "$PORTA_OLLAMA"   ia_analytics_ollama   PORTA_OLLAMA
+conferir_porta "PostgreSQL (o DW)" "$PORTA_POSTGRES" ds_ia_analytics_postgres PORTA_POSTGRES
+conferir_porta "JupyterLab"        "$PORTA_JUPYTER"  ds_ia_analytics_jupyter  PORTA_JUPYTER
+conferir_porta "Ollama (IA local)" "$PORTA_OLLAMA"   ds_ia_analytics_ollama   PORTA_OLLAMA
 mem_kb=$(docker info --format '{{.MemTotal}}' 2>/dev/null || echo 0); mem_gb=$(( mem_kb / 1024 / 1024 / 1024 ))
 if [ "$mem_gb" -ge 6 ]; then ok "memória disponível para o Docker: ${mem_gb} GB"
 elif [ "$mem_gb" -ge 4 ]; then aviso "memória: ${mem_gb} GB. Funciona, mas feche outros programas pesados (a IA local usa ~1,5 GB)."

@@ -15,7 +15,7 @@ services:
   postgres:
     # pgvector/pgvector traz o PostgreSQL 16 com a extensao vector ja compilada
     image: pgvector/pgvector:pg16
-    container_name: ia_analytics_postgres
+    container_name: ds_ia_analytics_postgres
     environment:
       TZ: America/Sao_Paulo
       POSTGRES_USER: sudoers
@@ -36,7 +36,7 @@ services:
   ollama:
     # a versao fica fixa: o mesmo motor de IA em qualquer maquina
     image: ollama/ollama:0.5.4
-    container_name: ia_analytics_ollama
+    container_name: ds_ia_analytics_ollama
     environment:
       TZ: America/Sao_Paulo
       # um modelo por vez e memoria sob controle: cabe numa maquina de 8 GB
@@ -57,7 +57,7 @@ services:
   jupyter:
     build: ./ferramentas
     image: jornada_dados_ds_ia_analytics/jupyter
-    container_name: ia_analytics_jupyter
+    container_name: ds_ia_analytics_jupyter
     # roda com o SEU usuario: os notebooks que voce salvar continuam seus
     user: "${UID:-1000}:${GID:-1000}"
     environment:

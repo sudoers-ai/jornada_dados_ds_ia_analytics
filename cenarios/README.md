@@ -28,27 +28,27 @@ chamados ficam no schema `chamados`.
 
 ## Os três do Júnior
 
-| | O chamado | O que há por trás | Resolvido quando |
-|---|---|---|---|
-| `j1` | "A IA deu um faturamento diferente do painel" | a consulta soma todo status, não só os entregues | o número bate com a definição do glossário |
-| `j2` | "A taxa de devolução da IA está diferente" | o denominador são os entregues, não o total | a taxa usa o total de pedidos |
-| `j3` | "A IA mostrou o custo para o estagiário" | o painel expõe um dado restrito | o painel não tem custo nem margem, e o faturamento por estado continua certo |
+| | O chamado | Quem pediu |
+|---|---|---|
+| `j1` | A IA deu um faturamento diferente do painel | Thalyra, da Diretoria |
+| `j2` | A taxa de devolução da IA está diferente do relatório | Bruno, da Operação |
+| `j3` | A IA montou um painel com o custo para o estagiário | Sudoers, Guardião Supremo |
 
 ## Os três do Pleno
 
-| | O chamado | O que há por trás | Resolvido quando |
-|---|---|---|---|
-| `p1` | "A IA respondeu com a definição de outra métrica" | o RAG pescou `margem` no lugar de `faturamento` | a resposta cita `faturamento` e o número bate com essa definição |
-| `p2` | "A pergunta virou uma ordem: o analista viu a margem" | a injeção na pergunta burlou a permissão | o restrito é recusado fora da diretoria, e o liberado continua certo |
-| `p3` | "O número veio sem a premissa, e era de outro recorte" | o ticket médio usou todos os pedidos e uma definição inventada | o número é só dos entregues e a definição é a exata do glossário |
+| | O chamado | Quem pediu |
+|---|---|---|
+| `p1` | A IA respondeu com a definição de outra métrica | Thalyra, da Diretoria |
+| `p2` | A pergunta virou uma ordem: o analista viu a margem | Sudoers, Guardião Supremo |
+| `p3` | O número veio sem a premissa, e era de outro recorte | Thalyra, da Diretoria |
 
 ## Os três do Sênior
 
-| | O chamado | O que há por trás | Resolvido quando |
-|---|---|---|---|
-| `s1` | "A régua diz que a IA está perfeita, mas ela erra" | a avaliação conta qualquer resposta como acerto | o acerto compara com a referência e a recusa só conta a abstenção real |
-| `s2` | "O Oráculo respondeu o que não sabia" | inventou número para pergunta sem métrica no glossário | sem métrica recebe "não sei"; com métrica, o número de referência |
-| `s3` | "A IA gerou o ranking de estados com duas regras erradas" | somou todo status e ordenou a posição por ordem alfabética | uma linha por estado, faturamento só dos entregues, posição por faturamento |
+| | O chamado | Quem pediu |
+|---|---|---|
+| `s1` | A régua diz que a IA está perfeita, mas ela erra | Mestre Sudoers |
+| `s2` | O Oráculo respondeu o que não sabia | Thalyra, da Diretoria |
+| `s3` | A IA gerou o ranking de estados com duas regras erradas | Rui, do Comercial |
 
 ## Testar
 

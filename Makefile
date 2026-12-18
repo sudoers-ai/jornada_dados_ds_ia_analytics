@@ -83,7 +83,7 @@ jupyter:     ## mostra o endereco do JupyterLab
 	@echo "  http://localhost:${PORTA_JUPYTER:-9661}"
 
 psql:        ## abre o psql no Data Warehouse (saia com \q)
-	@docker exec -it ia_analytics_postgres psql -v ON_ERROR_STOP=1 -U sudoers -d liga_sudoers_dw
+	@docker exec -it ds_ia_analytics_postgres psql -v ON_ERROR_STOP=1 -U sudoers -d liga_sudoers_dw
 
 sql:         ## roda um arquivo .sql no DW (make sql f=chamados/j1.sql)
 	@test -n "$(f)" || (echo "uso: make sql f=caminho/do/arquivo.sql" && exit 1)

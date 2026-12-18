@@ -1,5 +1,7 @@
 # 🤖 Liga Sudoers — IA Generativa para Analytics e Decisão
 
+<!-- JORNADA_NOME: pendente -->
+
 > Parte da **Jornada de Dados**. Aqui o Data Warehouse da Liga ganha um assistente de
 > IA que responde perguntas de negócio em português — e que só pode responder o que
 > consegue **provar** contra a camada de métricas.

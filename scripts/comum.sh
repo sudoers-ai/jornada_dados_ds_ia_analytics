@@ -8,7 +8,7 @@ PORTA_JUPYTER="${PORTA_JUPYTER:-9661}"
 PORTA_OLLAMA="${PORTA_OLLAMA:-9662}"
 
 SERVICOS="postgres ollama jupyter"
-container() { echo "ia_analytics_$1"; }
+container() { echo "ds_ia_analytics_$1"; }
 
 saude() {
   local e
