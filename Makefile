@@ -137,6 +137,7 @@ testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA te
 testar-docs: ## (manutencao) confere links, comandos e a familia de imagens
 	@$(NO_JUPYTER) python tests/conferir_docs.py
 	@python3 checar_familia.py .
+	@$(MAKE) --no-print-directory conferir-videos
 
 testar-sem-solucao: subir ## (prova publica) etapas e chamados reprovam sem solucao + docs
 	@bash scripts/esperar.sh

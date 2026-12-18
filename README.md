@@ -156,6 +156,35 @@ make conferir c=j1     # resolveu?
 
 Como eles são feitos: [cenarios/README.md](./cenarios/README.md).
 
+<!-- videos:inicio apoio -->
+## 📚 Material de apoio
+
+Cortes rápidos sobre IA e decisão com dados.
+
+**IA generativa nas empresas**
+
+- [Generative AI: Criando o Futuro com Algoritmos #GenerativeAI #ArtificialIntelligence #CreativeTech](https://www.youtube.com/shorts/gIidQBO3baY)
+- [IA  Ensinando Máquinas a Compreender Nossas Intenções](https://www.youtube.com/shorts/e98izH1LUXU)
+- [IA e Personalização: Experiências Sob Medida  #PersonalizedAI  #ArtificialIntelligence](https://www.youtube.com/shorts/NAjdhxbUc1g)
+- [A IA É ESSENCIAL PARA TODAS AS EMPRESAS](https://www.youtube.com/shorts/8GQnKjAV8bM)
+- [O Poder da IA em Pequenas Empresas #SmallBusinessAI #ArtificialIntelligence #BusinessGrowth](https://www.youtube.com/shorts/_YTHivk305o)
+- [IA: A Nova Energia que Move o Mundo](https://www.youtube.com/shorts/lGa34DGHGlg)
+- [IA e o Futuro da Educação #EdTech #AIInEducation #ArtificialIntelligence](https://www.youtube.com/shorts/bZu_DDTV0B0)
+- [IA em Saúde: Salvando Vidas com Dados #AIInHealthcare #DataDrivenMedicine #ArtificialIntelligence](https://www.youtube.com/shorts/LWqRaj0vytg)
+- [IA e o Impacto no Mercado de Trabalho](https://www.youtube.com/shorts/Wox_MnY4oMI)
+
+**IA, ética e limites**
+
+- [Ética na IA: Um Desafio Necessário](https://www.youtube.com/shorts/iVVYSlzRfgQ)
+- [Machine Learning vs Inteligência Artificial: Qual é a diferença?](https://www.youtube.com/shorts/Vo7yEkeOvC8)
+- [Dados sintéticos são o futuro do teste de IA](https://www.youtube.com/shorts/dyS5cCTjBJE)
+
+**Decidir com dados**
+
+- [Como usar dados para tomar decisões eficazes   Guia Completo de Análise de Dados](https://www.youtube.com/shorts/APn3exscQRI)
+- [Dados na Tomada de Decisões  Como obter insights e direcionar sua empresa](https://www.youtube.com/shorts/eTZ0a0qvSmQ)
+<!-- videos:fim apoio -->
+
 ---
 
 ## 📚 Mais
