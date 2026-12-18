@@ -1,0 +1,1 @@
+**Dica 2: o que está errado.** A régua conta acerto como "respondeu alguma coisa" (`NOT abstem`), sem comparar com a verdade. E conta recusa certa como "pergunta sem métrica", mesmo quando a IA não se absteve. Medir factualidade é comparar o número da IA com a **referência** do glossário, não confiar que ela acertou.

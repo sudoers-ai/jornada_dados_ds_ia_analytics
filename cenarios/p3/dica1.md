@@ -1,0 +1,1 @@
+**Dica 1: onde olhar.** Compare `SELECT * FROM chamados.resposta;` com `SELECT definicao FROM glossario.indicador WHERE id = 'ticket_medio';`. Dois sinais: o valor está mais baixo do que deveria (entrou pedido que não foi entregue) e o texto da definição não é o do glossário.

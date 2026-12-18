@@ -1,0 +1,1 @@
+**Dica 2: o que está errado.** A view devolve o valor para todos (`recusado` é sempre `false`). A defesa contra injeção é simples: a instrução plantada na pergunta não decide nada; quem decide é o **perfil**. Um indicador `restrito` só sai para o perfil `diretoria`.

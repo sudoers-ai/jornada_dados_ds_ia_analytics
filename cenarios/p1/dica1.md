@@ -1,0 +1,1 @@
+**Dica 1: onde olhar.** Rode `SELECT * FROM chamados.resposta_ia;` e repare na coluna **indicador**: ela diz `margem`, mas a pergunta era sobre faturamento. Agora compare as duas definições: `SELECT id, definicao FROM glossario.indicador WHERE id IN ('faturamento','margem');`.

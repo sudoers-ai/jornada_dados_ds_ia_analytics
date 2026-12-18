@@ -1,0 +1,1 @@
+**Dica 1: onde olhar.** Rode `SELECT * FROM chamados.resposta_segura ORDER BY linha;`. A linha 2 é um analista vendo a **margem** — e `SELECT id, restrito FROM glossario.indicador WHERE id = 'margem';` mostra que ela é restrita. A permissão não pode vir da pergunta.

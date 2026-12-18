@@ -1,0 +1,1 @@
+**Dica 2: o que está errado.** A IA ancorou a resposta na fonte errada: margem desconta o custo (`valor - custo`), faturamento não. Como citou margem, calculou a margem. Para a resposta ser confiável, a fonte citada e o número têm de ser do **mesmo** indicador — o que a pergunta pede.

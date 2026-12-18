@@ -1,0 +1,1 @@
+**Dica 2: o que está errado.** Quando não há métrica no glossário para a pergunta (`indicador IS NULL`), a resposta certa é a **abstenção**: `abstem = true` e valor nulo. Quando há, o número tem de vir da **fórmula de referência** daquele indicador — nunca um valor inventado nem um recorte errado.

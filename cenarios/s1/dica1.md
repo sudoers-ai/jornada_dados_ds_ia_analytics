@@ -1,0 +1,1 @@
+**Dica 1: onde olhar.** Rode `SELECT * FROM chamados.log_ia ORDER BY linha;` e confira cada número contra a fórmula do glossário. A linha 2 (ticket médio) não bate: a IA usou o total de pedidos, não só os entregues. A linha 5 é uma pergunta sem métrica que a IA respondeu com um número inventado.

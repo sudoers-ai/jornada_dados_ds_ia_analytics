@@ -1,0 +1,1 @@
+**Dica 1: onde olhar.** Rode `SELECT * FROM chamados.ranking_estado ORDER BY posicao;`. A posição 1 é a Bahia (ordem alfabética), não o estado que mais fatura. E compare o faturamento de um estado com `SELECT SUM(valor) FILTER (WHERE status='entregue') FROM dw.fato_pedido p JOIN dw.dim_cliente c USING(id_cliente) WHERE c.estado='SP';`.

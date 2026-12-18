@@ -1,0 +1,1 @@
+**Dica 1: onde olhar.** Rode `SELECT * FROM chamados.oraculo ORDER BY linha;`. As linhas 3 e 4 (previsão e estoque) têm `indicador` nulo — o glossário não cobre — mas saíram com número. E a linha 2 (ticket médio) usou o total de pedidos, não só os entregues.

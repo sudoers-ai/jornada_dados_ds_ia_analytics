@@ -16,4 +16,6 @@ Para quem está acompanhando o próprio avanço.
 - [ ] 6 — Abstenção (`make conferir e=6`)
 
 ## Chamados do dia a dia
-- [ ] 🟢 j1, j2, j3 (`make cenarios`)
+- [ ] 🟢 Júnior: j1, j2, j3 (`make cenarios`)
+- [ ] 🟡 Pleno: p1, p2, p3
+- [ ] 🔴 Sênior: s1, s2, s3

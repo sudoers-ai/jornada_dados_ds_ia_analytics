@@ -1,0 +1,1 @@
+**Dica 2: o que está errado.** O ticket médio do glossário é "faturamento dividido pela quantidade de pedidos entregues" — **só entregues**. A view divide pelo total. E, para o usuário de negócio confiar, a resposta tem de mostrar a **premissa real**: a definição que veio do glossário, não uma frase do modelo.

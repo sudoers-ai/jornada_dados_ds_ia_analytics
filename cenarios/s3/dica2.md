@@ -1,0 +1,1 @@
+**Dica 2: o que está errado.** Dois pontos. O `SUM(p.valor)` soma todos os status: falta o filtro de entregues (use `FILTER (WHERE p.status = 'entregue')`). E o `ROW_NUMBER() OVER (ORDER BY c.estado)` ordena por nome de estado: a posição tem de ser pelo faturamento, do maior para o menor.
