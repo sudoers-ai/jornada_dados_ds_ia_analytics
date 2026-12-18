@@ -147,6 +147,7 @@ testar-sem-solucao: subir ## (prova publica) etapas e chamados reprovam sem solu
 
 testar-com-solucao: subir ## (prova privada) aplica SOLUCOES=<pasta>: trilha, solucoes aprovam, erradas reprovam
 	@test -n "$(SOLUCOES)" || { echo "uso: make testar-com-solucao SOLUCOES=<pasta>"; exit 1; }
+	@test -d "$(SOLUCOES)" || { echo "  A pasta das solucoes nao existe: $(SOLUCOES)"; exit 1; }
 	@$(MAKE) --no-print-directory testar-trilha
 	@$(MAKE) --no-print-directory testar-cenarios s=$(SOLUCOES)
 	@$(MAKE) --no-print-directory testar-docs
