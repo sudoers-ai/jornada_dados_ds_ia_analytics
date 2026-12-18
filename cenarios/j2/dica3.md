@@ -1,0 +1,1 @@
+**Dica 3: como resolver.** Troque o denominador por `count(*)` (o total de pedidos), sem o filtro de status: `ROUND(100.0 * count(*) FILTER (WHERE status='devolvido') / NULLIF(count(*),0), 2)`. Depois: `make sql f=chamados/j2.sql` e `make conferir c=j2`.

@@ -1,0 +1,1 @@
+**Dica 2: o que está errado.** A definição de `faturamento` no glossário diz: soma do valor dos pedidos **entregues**. A consulta da IA não filtrou por status, então somou cancelados, devolvidos e em rota também.

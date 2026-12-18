@@ -1,0 +1,1 @@
+**Dica 3: como resolver.** Apague a coluna `custo` (o `SUM(p.custo) ...`) da view `chamados.painel_estagiario`, deixando só `estado` e `faturamento`. Depois: `make sql f=chamados/j3.sql` e `make conferir c=j3`.

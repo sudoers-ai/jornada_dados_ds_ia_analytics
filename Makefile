@@ -1,0 +1,125 @@
+# ==========================================================================
+# Liga Sudoers - IA Generativa para Analytics e Decisao - atalhos
+#
+#   make ajuda      lista tudo
+#
+# Dois atalhos acompanham a trilha inteira:
+#   make status          onde eu parei?  (os servicos e cada etapa)
+#   make conferir e=N    fiz certo?      (uma etapa, item por item)
+# ==========================================================================
+.DEFAULT_GOAL := ajuda
+SHELL := /bin/bash
+DC    := docker compose
+NO_JUPYTER := $(DC) exec -T jupyter
+
+export UID := $(shell id -u)
+export GID := $(shell id -g)
+
+$(shell [ -f .env ] || cp .env.example .env 2>/dev/null)
+-include .env
+export PORTA_POSTGRES PORTA_JUPYTER PORTA_OLLAMA
+
+.PHONY: ajuda verificar subir carregar status derruba limpar logs consertar diagnostico \
+        jupyter psql sql conferir gabarito testar-trilha verificar-modelos \
+        cenario dica cenarios testar-cenarios
+
+ajuda:  ## mostra esta ajuda
+	@echo ""
+	@echo "  Liga Sudoers - IA Generativa para Analytics e Decisao"
+	@echo "  ---------------------------------------------------------------"
+	@grep -hE '^[a-zA-Z0-9_-]+:.*?## .*$$' $(MAKEFILE_LIST) \
+	  | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[1m%-16s\033[0m %s\n", $$1, $$2}'
+	@echo ""
+	@echo "  Etapas do make conferir e=N: 0 ambiente, 1 NL-to-SQL, 2 a conversa,"
+	@echo "  3 as fontes (RAG), 4 permissoes e injecao, 5 a avaliacao, 6 abstencao"
+	@echo "  Chamados do dia a dia (depois da trilha): make cenarios"
+	@echo ""
+
+# ---------------------------------------------------------------- ambiente
+verificar:   ## confere Docker, portas e memoria ANTES de subir
+	@bash scripts/verificar.sh
+
+subir:       ## sobe o banco, a IA local e o JupyterLab, baixa os modelos e carrega os dados
+	$(DC) up -d --build
+	@echo "aguardando os containers ficarem prontos..."
+	@bash scripts/esperar.sh
+	@bash scripts/puxar_modelos.sh
+	@$(NO_JUPYTER) bash carga/carregar.sh
+	@echo ""
+	@echo "  Tudo no ar. Abra o JupyterLab: http://localhost:${PORTA_JUPYTER:-9661}"
+	@echo "  Primeira vez? Continue em trilha/01_perguntar/README.md"
+	@echo "  Voltando?     make status mostra onde voce parou"
+	@echo ""
+
+carregar:    ## carrega o DW e indexa o glossario (args=--limpar apaga e refaz)
+	@bash scripts/esperar.sh
+	@$(NO_JUPYTER) bash carga/carregar.sh $(args)
+
+verificar-modelos: ## confere a versao/digest dos modelos de IA baixados
+	@$(DC) exec -T ollama ollama list
+	@echo "  (os modelos e as versoes esperadas estao em liga/modelos.py)"
+
+status:      ## onde eu parei? os servicos e o que ja foi feito em cada etapa
+	@bash scripts/status.sh
+
+derruba:     ## para os containers (MANTEM os dados, os modelos e o seu trabalho)
+	$(DC) down
+
+limpar:      ## para tudo e APAGA o banco e os modelos (o seu resolucao.py fica)
+	@SIM=$(SIM) bash scripts/limpar.sh
+
+logs:        ## segue os logs de um servico (make logs s=ollama)
+	$(DC) logs -f $(s)
+
+consertar:   ## recria os containers (NAO apaga os dados)
+	$(DC) up -d --force-recreate
+	@bash scripts/esperar.sh
+
+diagnostico: ## junta tudo que o instrutor precisa para te ajudar
+	@bash scripts/diagnostico.sh
+
+# --------------------------------------------------------------- trabalho
+jupyter:     ## mostra o endereco do JupyterLab
+	@echo "  http://localhost:${PORTA_JUPYTER:-9661}"
+
+psql:        ## abre o psql no Data Warehouse (saia com \q)
+	@docker exec -it ia_analytics_postgres psql -v ON_ERROR_STOP=1 -U sudoers -d liga_sudoers_dw
+
+sql:         ## roda um arquivo .sql no DW (make sql f=chamados/j1.sql)
+	@test -n "$(f)" || (echo "uso: make sql f=caminho/do/arquivo.sql" && exit 1)
+	@$(NO_JUPYTER) psql -v ON_ERROR_STOP=1 -U sudoers -d liga_sudoers_dw -h postgres -f $(f)
+
+# ---------------------------------------------------------------- provas
+conferir:    ## fiz certo? uma etapa (e=3) ou um chamado (c=j1)
+	@if [ -n "$(e)" ]; then \
+	   bash scripts/conferir.sh "$(e)"; \
+	 elif [ -n "$(c)" ]; then \
+	   bash scripts/cenario.sh conferir "$(c)"; \
+	 else \
+	   echo "uso: make conferir e=N  (etapa 0 a 6)  ou  make conferir c=j1  (um chamado)"; \
+	 fi
+
+gabarito:    ## escreve a resposta pronta de uma etapa em resolucao.py (make gabarito e=1)
+	@test -n "$(e)" || (echo "uso: make gabarito e=N   (N de 1 a 6)" && exit 1)
+	@$(NO_JUPYTER) python -m liga.gabarito $(e)
+
+# ---------------------------------------------------------------- chamados do dia a dia
+cenario:     ## abre um chamado do dia a dia (make cenario c=j1); c=0 desfaz os abertos
+	@test -n "$(c)" || (echo "uso: make cenario c=j1   (c=0 desfaz; a lista: make cenarios)" && exit 1)
+	@bash scripts/cenario.sh abrir "$(c)"
+
+dica:        ## a proxima dica de um chamado (make dica c=j1)
+	@test -n "$(c)" || (echo "uso: make dica c=j1" && exit 1)
+	@bash scripts/cenario.sh dica "$(c)"
+
+cenarios:    ## os chamados do dia a dia: abertos, resolvidos e as dicas vistas
+	@bash scripts/cenario.sh listar
+
+testar-trilha: ## (manutencao) em branco reprova, com o gabarito passa
+	@bash scripts/esperar.sh
+	@$(NO_JUPYTER) python tests/testar_trilha.py $(args)
+
+testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA testa as solucoes
+	@bash scripts/esperar.sh
+	@rm -rf saida/solucoes; if [ -n "$(s)" ]; then mkdir -p saida && cp -r "$(s)" saida/solucoes; fi
+	@$(NO_JUPYTER) python tests/testar_cenarios.py $(if $(s),--solucoes saida/solucoes); r=$$?; rm -rf saida/solucoes; exit $$r
