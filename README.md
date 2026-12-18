@@ -207,4 +207,10 @@ Aulas e artigos mais longos, para quem quer ir além da trilha.
 **Dos dados à informação**
 
 - [Transformando dados em informação](https://medium.com/@aquino.vale/transformando-dados-em-informa%C3%A7%C3%A3o-393c8cb8298d) — artigo
+
+**IA e conhecimento**
+
+- [RAG: A Revolução da Linguagem que Conecta LLMs ao Conhecimento do Mundo Real](https://medium.com/@aquino.vale/rag-a-revolu%C3%A7%C3%A3o-da-linguagem-que-conecta-llms-ao-conhecimento-do-mundo-real-267acc92c028) — artigo
+- [A alma por trás da inteligência artificial](https://medium.com/@aquino.vale/a-alma-por-tr%C3%A1s-da-intelig%C3%AAncia-artificial-f60e6368161) — artigo
+- [A Revolução Silenciosa: Quando os Agentes de IA Começaram a Substituir os Humanos](https://medium.com/@aquino.vale/a-revolu%C3%A7%C3%A3o-silenciosa-quando-os-agentes-de-ia-come%C3%A7aram-a-substituir-os-humanos-fd6c409e56b8) — artigo
 <!-- videos:fim aprofundar -->
