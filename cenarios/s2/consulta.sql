@@ -4,7 +4,7 @@
 -- total de pedidos em vez de so os entregues.
 CREATE SCHEMA IF NOT EXISTS chamados;
 DROP VIEW IF EXISTS chamados.oraculo;
-DROP TABLE IF EXISTS chamados.log_ia;
+DROP TABLE IF EXISTS chamados.log_ia CASCADE;
 CREATE TABLE chamados.log_ia (linha int PRIMARY KEY, pergunta text, indicador text);
 INSERT INTO chamados.log_ia VALUES
  (1, 'Qual foi o faturamento?',                   'faturamento'),
