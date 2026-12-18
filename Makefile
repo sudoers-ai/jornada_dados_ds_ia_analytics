@@ -46,7 +46,7 @@ subir:       ## sobe o banco, a IA local e o JupyterLab, baixa os modelos e carr
 	@bash scripts/puxar_modelos.sh
 	@$(NO_JUPYTER) bash carga/carregar.sh
 	@echo ""
-	@echo "  Tudo no ar. Abra o JupyterLab: http://localhost:${PORTA_JUPYTER:-9661}"
+	@echo "  Tudo no ar. Abra o JupyterLab: http://localhost:$(or $(PORTA_JUPYTER),9661)"
 	@echo "  Primeira vez? Continue em trilha/01_perguntar/README.md"
 	@echo "  Voltando?     make status mostra onde voce parou"
 	@echo ""
@@ -80,7 +80,7 @@ diagnostico: ## junta tudo que o instrutor precisa para te ajudar
 
 # --------------------------------------------------------------- trabalho
 jupyter:     ## mostra o endereco do JupyterLab
-	@echo "  http://localhost:${PORTA_JUPYTER:-9661}"
+	@echo "  http://localhost:$(or $(PORTA_JUPYTER),9661)"
 
 psql:        ## abre o psql no Data Warehouse (saia com \q)
 	@docker exec -it ds_ia_analytics_postgres psql -v ON_ERROR_STOP=1 -U sudoers -d liga_sudoers_dw
