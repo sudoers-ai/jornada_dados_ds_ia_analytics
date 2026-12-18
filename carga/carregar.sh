@@ -28,6 +28,10 @@ else
   echo -e "  ${V}✅${F} Data Warehouse carregado."
 fi
 
+# marca o momento da Liga (lido de liga.versao); make conferir-momento confere
+MOMENTO=$(sed -n 's/^MOMENTO=//p' liga.versao 2>/dev/null | tr -d ' \r\n')
+$PSQL -c "CREATE TABLE IF NOT EXISTS dw.momento (momento text NOT NULL); TRUNCATE dw.momento; INSERT INTO dw.momento VALUES ('${MOMENTO:-v1-padrao-2026-09}');" >/dev/null 2>&1 || true
+
 # os embeddings do glossario (o RAG): precisam da IA local. Idempotente.
 pend=$($PSQL -tAc "SELECT count(*) FROM glossario.indicador WHERE embedding IS NULL" 2>/dev/null || echo "?")
 if [ "$pend" = "0" ]; then

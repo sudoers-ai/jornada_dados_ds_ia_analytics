@@ -5,6 +5,8 @@
 #   ollama     o modelo de IA local (geracao e embeddings), sem internet depois do subir
 #   jupyter    JupyterLab com pandas e o cliente da IA: onde voce trabalha
 #
+# As imagens vem da FAMILIA 2027.1 (ghcr.io/sudoers-ai/liga-*), a mesma de todas
+# as disciplinas. A versao fica em liga.versao (FAMILIA e MOMENTO).
 # Repositorio AUTOCONTIDO: nao depende de nenhum outro repo no ar.
 # As portas so ficam visiveis na sua maquina (127.0.0.1) e vao de 9660 a 9679.
 # ==========================================================================
@@ -34,8 +36,9 @@ services:
     networks: [ia_net]
 
   ollama:
-    # a versao fica fixa: o mesmo motor de IA em qualquer maquina
-    image: ollama/ollama:0.5.4
+    # a IA local da familia: Ollama com qwen2.5:1.5b-instruct e all-minilm ja
+    # embutidos na imagem (nada para baixar na primeira subida)
+    image: ghcr.io/sudoers-ai/liga-ollama:${FAMILIA:-2027.1}
     container_name: ds_ia_analytics_ollama
     environment:
       TZ: America/Sao_Paulo
@@ -55,8 +58,9 @@ services:
     networks: [ia_net]
 
   jupyter:
-    build: ./ferramentas
-    image: jornada_dados_ds_ia_analytics/jupyter
+    # a caixa de ferramentas de IA da familia: JupyterLab + pandas + pgvector
+    # (cliente) + o cliente HTTP do Ollama. Sem build local.
+    image: ghcr.io/sudoers-ai/liga-ia:${FAMILIA:-2027.1}
     container_name: ds_ia_analytics_jupyter
     # roda com o SEU usuario: os notebooks que voce salvar continuam seus
     user: "${UID:-1000}:${GID:-1000}"
@@ -67,12 +71,24 @@ services:
       PGPASSWORD: password
       PGDATABASE: liga_sudoers_dw
       PYTHONPATH: /app
+      HOME: /tmp
+      MPLCONFIGDIR: /tmp/matplotlib
       OLLAMA_URL: http://ollama:11434
     ports:
       - "127.0.0.1:${PORTA_JUPYTER:-9661}:8888"
     volumes:
       - ./:/app
     working_dir: /app
+    command:
+      - jupyter
+      - lab
+      - --ip=0.0.0.0
+      - --port=8888
+      - --no-browser
+      - --IdentityProvider.token=
+      - --ServerApp.password=
+      - --ServerApp.root_dir=/app
+      - --LabApp.default_url=/lab/tree
     depends_on:
       postgres:
         condition: service_healthy

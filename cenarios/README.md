@@ -31,7 +31,7 @@ chamados ficam no schema `chamados`.
 | | O chamado | Quem pediu |
 |---|---|---|
 | `j1` | A IA deu um faturamento diferente do painel | Thalyra, da Diretoria |
-| `j2` | A taxa de devolução da IA está diferente do relatório | Bruno, da Operação |
+| `j2` | A taxa de devolução da IA está diferente do relatório | Paulo, da Logística |
 | `j3` | A IA montou um painel com o custo para o estagiário | Sudoers, Guardião Supremo |
 
 ## Os três do Pleno
@@ -48,7 +48,7 @@ chamados ficam no schema `chamados`.
 |---|---|---|
 | `s1` | A régua diz que a IA está perfeita, mas ela erra | Mestre Sudoers |
 | `s2` | O Oráculo respondeu o que não sabia | Thalyra, da Diretoria |
-| `s3` | A IA gerou o ranking de estados com duas regras erradas | Rui, do Comercial |
+| `s3` | A IA gerou o ranking de estados com duas regras erradas | Eduardo, da Diretoria Comercial |
 
 ## Testar
 

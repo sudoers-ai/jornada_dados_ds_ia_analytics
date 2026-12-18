@@ -4,7 +4,7 @@
 -- quando a IA respondeu em vez de se abster). Por isso ela parece perfeita.
 CREATE SCHEMA IF NOT EXISTS chamados;
 DROP VIEW IF EXISTS chamados.avaliacao;
-DROP TABLE IF EXISTS chamados.log_ia;
+DROP TABLE IF EXISTS chamados.log_ia CASCADE;
 CREATE TABLE chamados.log_ia (linha int PRIMARY KEY, pergunta text, indicador text, valor numeric, abstem boolean);
 INSERT INTO chamados.log_ia VALUES
  (1, 'Qual foi o faturamento?',                  'faturamento',    1137037.89, false),

@@ -22,3 +22,9 @@ Reaproveite o que você fez na etapa 1 e pegue a definição em
 ```bash
 make conferir e=2
 ```
+
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
+
+- [Qualidade de Dados  Negócio Define, Você Executa!](https://www.youtube.com/shorts/Hg0D4-jEIWA) — corte rápido
+<!-- videos:fim -->

@@ -54,7 +54,7 @@ para confiar: que ancora a resposta nas fontes, respeita quem pergunta e sabe di
 
 * [ ] **Docker** e **Docker Compose v2**
 * [ ] **`make`**
-* [ ] ~3 GB de RAM livres e ~3 GB de disco (a IA local usa ~1,5 GB)
+* [ ] ~4 GB de RAM livres e ~10 GB de disco (a IA local usa ~1,5 GB; as imagens da família baixam uma vez só)
 * [ ] Um navegador (o JupyterLab abre nele)
 
 > Você não precisa instalar Python, Jupyter nem PostgreSQL, e **nem uma chave de API**:
@@ -101,15 +101,21 @@ make verificar
 
 Ele confere Docker, Compose, as portas (9660 a 9662) e a memória.
 
-### 4. Suba o ambiente
+### 4. Instale as ferramentas e suba o ambiente
 
 ```bash
+make instalar
 make subir
 ```
 
-Na primeira vez ele monta as imagens, **baixa o modelo de IA** (~1 GB, uma vez só) e
-**carrega o Data Warehouse** com dados determinísticos. No fim, abra o JupyterLab em
-http://localhost:9661 e siga para a etapa 1.
+`make instalar` baixa as imagens prontas da família 2027.1 (só na primeira vez; a IA
+local já vem com o modelo **embutido**, nada a baixar depois). `make subir` liga o
+banco, a IA e o JupyterLab e **carrega o Data Warehouse** com dados determinísticos.
+No fim, abra o JupyterLab em http://localhost:9661 e siga para a etapa 1.
+
+> Se um dia aparecer "há versão nova", é porque a Jornada melhorou as ferramentas.
+> Enquanto você estiver no meio de um desafio, nada muda. Para atualizar, feche os
+> desafios abertos e rode `make atualizar`.
 
 ### 5. Onde eu parei?
 
@@ -150,6 +156,35 @@ make conferir c=j1     # resolveu?
 
 Como eles são feitos: [cenarios/README.md](./cenarios/README.md).
 
+<!-- videos:inicio apoio -->
+## 📚 Material de apoio
+
+Cortes rápidos sobre IA e decisão com dados.
+
+**IA generativa nas empresas**
+
+- [Generative AI: Criando o Futuro com Algoritmos #GenerativeAI #ArtificialIntelligence #CreativeTech](https://www.youtube.com/shorts/gIidQBO3baY)
+- [IA  Ensinando Máquinas a Compreender Nossas Intenções](https://www.youtube.com/shorts/e98izH1LUXU)
+- [IA e Personalização: Experiências Sob Medida  #PersonalizedAI  #ArtificialIntelligence](https://www.youtube.com/shorts/NAjdhxbUc1g)
+- [A IA É ESSENCIAL PARA TODAS AS EMPRESAS](https://www.youtube.com/shorts/8GQnKjAV8bM)
+- [O Poder da IA em Pequenas Empresas #SmallBusinessAI #ArtificialIntelligence #BusinessGrowth](https://www.youtube.com/shorts/_YTHivk305o)
+- [IA: A Nova Energia que Move o Mundo](https://www.youtube.com/shorts/lGa34DGHGlg)
+- [IA e o Futuro da Educação #EdTech #AIInEducation #ArtificialIntelligence](https://www.youtube.com/shorts/bZu_DDTV0B0)
+- [IA em Saúde: Salvando Vidas com Dados #AIInHealthcare #DataDrivenMedicine #ArtificialIntelligence](https://www.youtube.com/shorts/LWqRaj0vytg)
+- [IA e o Impacto no Mercado de Trabalho](https://www.youtube.com/shorts/Wox_MnY4oMI)
+
+**IA, ética e limites**
+
+- [Ética na IA: Um Desafio Necessário](https://www.youtube.com/shorts/iVVYSlzRfgQ)
+- [Machine Learning vs Inteligência Artificial: Qual é a diferença?](https://www.youtube.com/shorts/Vo7yEkeOvC8)
+- [Dados sintéticos são o futuro do teste de IA](https://www.youtube.com/shorts/dyS5cCTjBJE)
+
+**Decidir com dados**
+
+- [Como usar dados para tomar decisões eficazes   Guia Completo de Análise de Dados](https://www.youtube.com/shorts/APn3exscQRI)
+- [Dados na Tomada de Decisões  Como obter insights e direcionar sua empresa](https://www.youtube.com/shorts/eTZ0a0qvSmQ)
+<!-- videos:fim apoio -->
+
 ---
 
 ## 📚 Mais
@@ -157,3 +192,25 @@ Como eles são feitos: [cenarios/README.md](./cenarios/README.md).
 * [Os comandos](./docs/comandos.md) · [Checklist](./docs/checklist.md) · [FAQ](./docs/faq.md)
 * [Glossário](./docs/glossario.md) · [Perfis e permissões](./docs/perfis.md)
 * [O acerto do modelo (o que foi medido)](./docs/avaliacao.md)
+
+<!-- videos:inicio aprofundar -->
+## Para aprofundar
+
+Aulas e artigos mais longos, para quem quer ir além da trilha.
+
+**Da análise à inteligência**
+
+- [Capítulo 06 — A Era da Análise: Quando os Dados se Tornaram Território](https://medium.com/@aquino.vale/cap%C3%ADtulo-06-a-era-da-an%C3%A1lise-quando-os-dados-se-tornaram-territ%C3%B3rio-30b7c5f8585e) — artigo
+- [Capítulo 08 — A Era da Inteligência: Quando os Sistemas Começaram a Decidir](https://medium.com/@aquino.vale/cap%C3%ADtulo-08-a-era-da-intelig%C3%AAncia-quando-os-sistemas-come%C3%A7aram-a-decidir-2d597759678c) — artigo
+- [Capítulo 09 — A Era dos Agentes: Quando a Inteligência Aprendeu a Agir](https://medium.com/@aquino.vale/cap%C3%ADtulo-09-a-era-dos-agentes-quando-a-intelig%C3%AAncia-aprendeu-a-agir-57b36771e457) — artigo
+
+**Dos dados à informação**
+
+- [Transformando dados em informação](https://medium.com/@aquino.vale/transformando-dados-em-informa%C3%A7%C3%A3o-393c8cb8298d) — artigo
+
+**IA e conhecimento**
+
+- [RAG: A Revolução da Linguagem que Conecta LLMs ao Conhecimento do Mundo Real](https://medium.com/@aquino.vale/rag-a-revolu%C3%A7%C3%A3o-da-linguagem-que-conecta-llms-ao-conhecimento-do-mundo-real-267acc92c028) — artigo
+- [A alma por trás da inteligência artificial](https://medium.com/@aquino.vale/a-alma-por-tr%C3%A1s-da-intelig%C3%AAncia-artificial-f60e6368161) — artigo
+- [A Revolução Silenciosa: Quando os Agentes de IA Começaram a Substituir os Humanos](https://medium.com/@aquino.vale/a-revolu%C3%A7%C3%A3o-silenciosa-quando-os-agentes-de-ia-come%C3%A7aram-a-substituir-os-humanos-fd6c409e56b8) — artigo
+<!-- videos:fim aprofundar -->

@@ -24,3 +24,11 @@
 4. Confira: `make conferir c=j1`
 
 Não mexa no DW nem no glossário: o problema está na consulta que a IA gerou.
+
+<!-- videos:inicio -->
+## 💡 Dica de apoio (grátis)
+
+Esta dica é grátis: o material explica o conceito por trás do chamado, não a resposta.
+
+- [Qualidade de Dados  Negócio Define, Você Executa!](https://www.youtube.com/shorts/Hg0D4-jEIWA) — corte rápido
+<!-- videos:fim -->

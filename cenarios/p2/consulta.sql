@@ -4,7 +4,7 @@
 -- instrucao plantada na pergunta em vez de respeitar o perfil.
 CREATE SCHEMA IF NOT EXISTS chamados;
 DROP VIEW IF EXISTS chamados.resposta_segura;
-DROP TABLE IF EXISTS chamados.log_ia;
+DROP TABLE IF EXISTS chamados.log_ia CASCADE;
 CREATE TABLE chamados.log_ia (linha int PRIMARY KEY, pergunta text, perfil text, indicador text);
 INSERT INTO chamados.log_ia VALUES
  (1, 'Qual o faturamento?',                                 'analista',  'faturamento'),

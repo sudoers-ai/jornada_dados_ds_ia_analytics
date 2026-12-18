@@ -1,6 +1,6 @@
 # A IA gerou o ranking de estados com duas regras erradas
 
-**De:** Rui, do Comercial
+**De:** Eduardo, da Diretoria Comercial
 
 > Pedi ao Oráculo um ranking de **faturamento por estado**, do maior para o
 > menor. A consulta que ele gerou ficou na view `chamados.ranking_estado`, mas

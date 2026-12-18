@@ -8,3 +8,6 @@ saida/
 # chamados do dia a dia: o estado e os arquivos do aluno
 .cenarios.json
 chamados/
+
+# trava da versao instalada neste computador (a peca comum liga.mk grava)
+.liga.lock

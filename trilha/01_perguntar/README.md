@@ -1,7 +1,5 @@
 # Etapa 1 — Perguntar em português (NL-to-SQL)
 
-> 🎥 Aula: [Texto para SQL usando Inteligência Artificial (LLM)](https://www.youtube.com/watch?v=fPJu9pHw4P8) — do canal @TalkSudoers.
-
 ## A história
 
 A diretora pergunta em português e o Oráculo (a IA) responde com um número bonito.
@@ -34,3 +32,10 @@ make conferir e=1
 
 Ele roda a sua `numero()` nas perguntas de referência e confere que o número bate.
 Travou? `make gabarito e=1` escreve a resposta pronta em `resolucao.py`.
+
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
+
+- [IA  Ensinando Máquinas a Compreender Nossas Intenções](https://www.youtube.com/shorts/e98izH1LUXU) — corte rápido
+- [Texto para SQL usando Inteligência Artificial (LLM)](https://www.youtube.com/watch?v=fPJu9pHw4P8)
+<!-- videos:fim -->
