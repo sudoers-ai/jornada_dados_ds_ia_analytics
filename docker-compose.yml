@@ -38,7 +38,7 @@ services:
   ollama:
     # a IA local da familia: Ollama com qwen2.5:1.5b-instruct e all-minilm ja
     # embutidos na imagem (nada para baixar na primeira subida)
-    image: ghcr.io/sudoers-ai/liga-ollama:${FAMILIA}
+    image: ghcr.io/sudoers-ai/liga-ollama:${FAMILIA:-2027.1}
     container_name: ds_ia_analytics_ollama
     environment:
       TZ: America/Sao_Paulo
@@ -60,7 +60,7 @@ services:
   jupyter:
     # a caixa de ferramentas de IA da familia: JupyterLab + pandas + pgvector
     # (cliente) + o cliente HTTP do Ollama. Sem build local.
-    image: ghcr.io/sudoers-ai/liga-ia:${FAMILIA}
+    image: ghcr.io/sudoers-ai/liga-ia:${FAMILIA:-2027.1}
     container_name: ds_ia_analytics_jupyter
     # roda com o SEU usuario: os notebooks que voce salvar continuam seus
     user: "${UID:-1000}:${GID:-1000}"
