@@ -1,0 +1,12 @@
+# Versao da familia de imagens e do momento dos dados da Liga Sudoers.
+# FAMILIA: o ciclo das imagens (ghcr.io/sudoers-ai/liga-*:FAMILIA).
+# MOMENTO: o capitulo da Liga a que esta disciplina pertence (cap. 2, padrao).
+#
+# NOTA: esta disciplina usa um Data Warehouse PROPRIO, um recorte didatico para
+# analytics (dim_cliente + fato_pedido com canal, custo e segmento e o glossario
+# de metricas). Esse recorte NAO e o OLTP cru do momento: a licao depende de
+# colunas que o momento nao tem (o custo RESTRITO, o canal, o segmento). Por
+# isso os dados ficam em carga/ (deterministicos) e nao vem da imagem liga-dados.
+# O MOMENTO abaixo marca o capitulo da Liga, nao uma copia byte a byte do OLTP.
+FAMILIA=2027.1
+MOMENTO=v1-padrao-2026-09

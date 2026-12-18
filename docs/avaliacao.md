@@ -7,7 +7,8 @@ coisa, o acerto foi medido. O resumo:
 ## O que foi medido
 
 * **Modelos:** geração `qwen2.5:1.5b-instruct` (~1 GB) e embeddings `all-minilm`
-  (~45 MB), no `ollama/ollama:0.5.4`.
+  (~45 MB), na imagem `ghcr.io/sudoers-ai/liga-ollama:2027.1` (Ollama 0.5.4, os
+  mesmos modelos embutidos no build).
 * **Determinismo:** temperatura 0 e semente fixa. A **métrica escolhida** sai igual em
   todas as rodadas — a conferência é estável.
 * **Memória do laboratório:** cerca de **1,5 GB** com o modelo carregado (Ollama ~1,4 GB,

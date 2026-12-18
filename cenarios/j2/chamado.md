@@ -1,6 +1,6 @@
 # A taxa de devolução da IA está diferente do relatório
 
-**De:** Bruno, da Operação
+**De:** Paulo, da Logística
 
 > O Oráculo me disse que a taxa de devolução é bem maior do que a do relatório
 > mensal. A conta dele ficou na view `chamados.taxa_ia`. Pelo glossário, a

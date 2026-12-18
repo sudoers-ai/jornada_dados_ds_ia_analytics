@@ -26,3 +26,9 @@ CREATE TABLE dw.fato_pedido (
 );
 CREATE INDEX ix_fato_pedido_data ON dw.fato_pedido(data);
 CREATE INDEX ix_fato_pedido_cliente ON dw.fato_pedido(id_cliente);
+
+-- Marcador do momento da Liga a que este DW pertence (capitulo 2, padrao).
+-- Preenchido por carga/carregar.sh a partir de liga.versao; conferido pelo
+-- make conferir-momento (a protecao de quem esta no meio do curso).
+DROP TABLE IF EXISTS dw.momento CASCADE;
+CREATE TABLE dw.momento (momento text NOT NULL);

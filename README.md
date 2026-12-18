@@ -54,7 +54,7 @@ para confiar: que ancora a resposta nas fontes, respeita quem pergunta e sabe di
 
 * [ ] **Docker** e **Docker Compose v2**
 * [ ] **`make`**
-* [ ] ~3 GB de RAM livres e ~3 GB de disco (a IA local usa ~1,5 GB)
+* [ ] ~4 GB de RAM livres e ~10 GB de disco (a IA local usa ~1,5 GB; as imagens da família baixam uma vez só)
 * [ ] Um navegador (o JupyterLab abre nele)
 
 > Você não precisa instalar Python, Jupyter nem PostgreSQL, e **nem uma chave de API**:
@@ -101,15 +101,21 @@ make verificar
 
 Ele confere Docker, Compose, as portas (9660 a 9662) e a memória.
 
-### 4. Suba o ambiente
+### 4. Instale as ferramentas e suba o ambiente
 
 ```bash
+make instalar
 make subir
 ```
 
-Na primeira vez ele monta as imagens, **baixa o modelo de IA** (~1 GB, uma vez só) e
-**carrega o Data Warehouse** com dados determinísticos. No fim, abra o JupyterLab em
-http://localhost:9661 e siga para a etapa 1.
+`make instalar` baixa as imagens prontas da família 2027.1 (só na primeira vez; a IA
+local já vem com o modelo **embutido**, nada a baixar depois). `make subir` liga o
+banco, a IA e o JupyterLab e **carrega o Data Warehouse** com dados determinísticos.
+No fim, abra o JupyterLab em http://localhost:9661 e siga para a etapa 1.
+
+> Se um dia aparecer "há versão nova", é porque a Jornada melhorou as ferramentas.
+> Enquanto você estiver no meio de um desafio, nada muda. Para atualizar, feche os
+> desafios abertos e rode `make atualizar`.
 
 ### 5. Onde eu parei?
 

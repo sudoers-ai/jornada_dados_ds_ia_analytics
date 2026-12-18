@@ -19,9 +19,19 @@ $(shell [ -f .env ] || cp .env.example .env 2>/dev/null)
 -include .env
 export PORTA_POSTGRES PORTA_JUPYTER PORTA_OLLAMA
 
+# --- familia de imagens e momento dos dados (peca comum: NAO editar liga.mk) ---
+# Esta disciplina carrega um Data Warehouse PROPRIO (recorte didatico) em carga/;
+# o momento abaixo marca o capitulo da Liga, nao vem da imagem liga-dados. O
+# marcador do momento fica em dw.momento, gravado por carga/carregar.sh.
+LIGA_SERVICO_BANCO := postgres
+LIGA_VOLUME_BANCO  := pgdata
+LIGA_DB_NAME       := liga_sudoers_dw
+LIGA_CMD_MOMENTO    = $(DC) exec -T postgres psql -tAqX -U sudoers -d liga_sudoers_dw -c "SELECT momento FROM dw.momento LIMIT 1"
+include liga.mk
+
 .PHONY: ajuda verificar subir carregar status derruba limpar logs consertar diagnostico \
         jupyter psql sql conferir gabarito testar-trilha verificar-modelos \
-        cenario dica cenarios testar-cenarios
+        cenario dica cenarios testar-cenarios testar-docs testar-sem-solucao testar-com-solucao
 
 ajuda:  ## mostra esta ajuda
 	@echo ""
@@ -39,8 +49,8 @@ ajuda:  ## mostra esta ajuda
 verificar:   ## confere Docker, portas e memoria ANTES de subir
 	@bash scripts/verificar.sh
 
-subir:       ## sobe o banco, a IA local e o JupyterLab, baixa os modelos e carrega os dados
-	$(DC) up -d --build
+subir: .liga.lock liga-aviso ## sobe o banco, a IA local e o JupyterLab e carrega os dados
+	$(DC) up -d
 	@echo "aguardando os containers ficarem prontos..."
 	@bash scripts/esperar.sh
 	@bash scripts/puxar_modelos.sh
@@ -123,3 +133,19 @@ testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA te
 	@bash scripts/esperar.sh
 	@rm -rf saida/solucoes; if [ -n "$(s)" ]; then mkdir -p saida && cp -r "$(s)" saida/solucoes; fi
 	@$(NO_JUPYTER) python tests/testar_cenarios.py $(if $(s),--solucoes saida/solucoes); r=$$?; rm -rf saida/solucoes; exit $$r
+
+testar-docs: ## (manutencao) confere links, comandos e a familia de imagens
+	@$(NO_JUPYTER) python tests/conferir_docs.py
+	@python3 checar_familia.py .
+
+testar-sem-solucao: subir ## (prova publica) etapas e chamados reprovam sem solucao + docs
+	@bash scripts/esperar.sh
+	@$(NO_JUPYTER) python tests/testar_sem_solucao.py
+	@$(MAKE) --no-print-directory testar-cenarios
+	@$(MAKE) --no-print-directory testar-docs
+
+testar-com-solucao: subir ## (prova privada) aplica SOLUCOES=<pasta>: trilha, solucoes aprovam, erradas reprovam
+	@test -n "$(SOLUCOES)" || { echo "uso: make testar-com-solucao SOLUCOES=<pasta>"; exit 1; }
+	@$(MAKE) --no-print-directory testar-trilha
+	@$(MAKE) --no-print-directory testar-cenarios s=$(SOLUCOES)
+	@$(MAKE) --no-print-directory testar-docs
