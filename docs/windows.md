@@ -27,11 +27,16 @@ sudo apt update && sudo apt install make git
 
 ## 4. Baixe o repositório **dentro do Ubuntu**
 
+Digite uma linha de cada vez:
+
 ```bash
-cd ~
+mkdir -p ~/jornada
+cd ~/jornada
 git clone https://github.com/sudoers-ai/jornada_dados_ds_ia_analytics.git
 cd jornada_dados_ds_ia_analytics
 ```
+
+É a mesma pasta do botão **Instalar**, então a Jornada reconhece a cópia. Se ela já estiver aberta, recarregue a página.
 
 > ⚠️ Todos os comandos da trilha são digitados no terminal do **Ubuntu (WSL)**, nunca
 > no PowerShell. O JupyterLab, esse sim, você abre no navegador do Windows.
