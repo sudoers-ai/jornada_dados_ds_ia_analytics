@@ -1,6 +1,7 @@
 # 🤖 Liga Sudoers — IA Generativa para Analytics e Decisão
 
-<!-- JORNADA_NOME: pendente -->
+> 🗺️ **Na Jornada, este curso é «A resposta bonita e errada».** Você faz uma IA de analytics em que dá para confiar: ancora a resposta na fonte, respeita quem pergunta e sabe dizer «não sei».
+> Veja onde ele fica no [Mapa da Jornada](https://sudoers-ai.github.io/#/mapa/jornada_dados_ds_ia_analytics) e [como a Jornada funciona](https://sudoers-ai.github.io/#/como).
 
 > Parte da **Jornada de Dados**. Aqui o Data Warehouse da Liga ganha um assistente de
 > IA que responde perguntas de negócio em português — e que só pode responder o que
