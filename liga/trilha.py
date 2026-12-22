@@ -159,13 +159,14 @@ def cmd_conferir(n):
     ruins = [t for ok, t in linhas if not ok]
     falhas = len(ruins)
     if ruins:
-        print("%s%d item(ns) a corrigir.%s Roteiro: %s"
-              % (R, falhas, F, etapas.roteiro(n)))
         print("%s   🧭 Travou? Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve.\n"
               "   Leia o «Perguntas frequentes» do curso, rode make conferir e=%d para ver o que falta e peça ajuda na Recepção da Liga (o grupo em que você entra pelo link que o Cogno te envia\n"
               "   no privado ao entrar na Liga): cole essa saída e marque o Oráculo.\n"
               "   Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.%s"
               % (C, n, F))
+        print()
+        print("%s%d item(ns) a corrigir.%s Roteiro: %s"
+              % (R, falhas, F, etapas.roteiro(n)))
         print()
         return 1
     seguinte = etapas.roteiro(n + 1) if n < etapas.ULTIMA else etapas.DESAFIOS
