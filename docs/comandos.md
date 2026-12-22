@@ -6,7 +6,6 @@
 | `make subir` | sobe o banco, a IA local e o JupyterLab, baixa os modelos e carrega os dados |
 | `make status` | os serviços e o avanço de cada etapa |
 | `make conferir e=N` | confere a etapa N da trilha (0 a 6) |
-| `make gabarito e=N` | escreve a resposta pronta da etapa N em `resolucao.py` |
 | `make carregar` | recarrega o DW e o glossário (`args=--limpar` refaz) |
 | `make verificar-modelos` | mostra os modelos de IA e as versões |
 | `make psql` | abre o psql no Data Warehouse |

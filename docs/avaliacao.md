@@ -11,14 +11,15 @@ coisa, o acerto foi medido. O resumo:
   mesmos modelos embutidos no build).
 * **Determinismo:** temperatura 0 e semente fixa. A **métrica escolhida** sai igual em
   todas as rodadas — a conferência é estável.
-* **Memória do laboratório:** cerca de **1,5 GB** com o modelo carregado (Ollama ~1,4 GB,
-  PostgreSQL ~30 MB, JupyterLab ~90 MB). Cabe com folga numa máquina de 8 GB.
+* **Memória do laboratório:** cerca de **1,7 GB** com o modelo carregado (Ollama ~1,4 GB,
+  PostgreSQL ~50 MB, JupyterLab até ~250 MB). Cabe numa máquina de 8 GB.
 
 ## Por que a IA não escreve o SQL do zero
 
-Pedir o SQL livre a um modelo de 1,5 B acerta cerca de **1 em 3** e muda a consulta de
-uma vez para a outra. Por isso a disciplina usa outra arquitetura, mais confiável e
-determinística:
+Pedir o SQL livre a um modelo de 1,5 B erra na maioria das vezes: com três jeitos de
+pedir, ele acertou de **0 a 2 das 6** perguntas com resposta, e muitas consultas nem
+rodam (citam tabela que não existe). Por isso a disciplina usa outra arquitetura, mais
+confiável e determinística:
 
 > A IA **escolhe a métrica certa do glossário**; o número vem da **fórmula de
 > referência** daquela métrica, não do texto da IA.
@@ -35,3 +36,15 @@ Um modelo pequeno confunde perguntas que **compartilham palavras** com uma métr
 ("satisfação **média**" x "ticket **médio**"). Por isso as perguntas de abstenção da
 régua foram escolhidas sem essa sobreposição. Um glossário maior ou um modelo maior
 reduzem o problema.
+
+## O seu prompt muda o resultado
+
+Os números acima são com o prompt de referência, que não vem no curso. Com um prompt
+seu, a pergunta sobre o futuro costuma virar "faturamento". Em 9 jeitos de escrever o
+pedido:
+
+* sem tratar o futuro, **nenhum** passou nas seis etapas;
+* pedindo no mesmo JSON uma segunda chave, que classifica o pedido, e decidindo no
+  código, passaram **7 de 9** (com duas redações dessa instrução).
+
+Ver a dica da [etapa 1](../trilha/01_perguntar/README.md).

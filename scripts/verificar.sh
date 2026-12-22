@@ -22,7 +22,7 @@ conferir_porta "JupyterLab"        "$PORTA_JUPYTER"  ds_ia_analytics_jupyter  PO
 conferir_porta "Ollama (IA local)" "$PORTA_OLLAMA"   ds_ia_analytics_ollama   PORTA_OLLAMA
 mem_kb=$(docker info --format '{{.MemTotal}}' 2>/dev/null || echo 0); mem_gb=$(( mem_kb / 1024 / 1024 / 1024 ))
 if [ "$mem_gb" -ge 6 ]; then ok "memória disponível para o Docker: ${mem_gb} GB"
-elif [ "$mem_gb" -ge 4 ]; then aviso "memória: ${mem_gb} GB. Funciona, mas feche outros programas pesados (a IA local usa ~1,5 GB)."
+elif [ "$mem_gb" -ge 4 ]; then aviso "memória: ${mem_gb} GB. Funciona, mas feche outros programas pesados (a IA local usa ~1,7 GB)."
 else aviso "memória abaixo de 4 GB. A IA local pode não subir. Aumente em Docker Desktop > Settings > Resources."; fi
 echo
 if [ "$erros" -gt 0 ]; then echo -e "${R}${erros} problema(s) acima.${F} Corrija e rode ${N}make verificar${F} de novo."; echo; exit 1; fi
