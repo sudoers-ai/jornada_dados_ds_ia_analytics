@@ -4,8 +4,8 @@
 
 > O Oráculo me disse que a taxa de devolução é bem maior do que a do relatório
 > mensal. A conta dele ficou na view `chamados.taxa_ia`. Pelo glossário, a
-> **taxa de devolução é a porcentagem de pedidos devolvidos sobre o TOTAL de
-> pedidos**. Conserta aí, por favor, que vou levar esse número para a reunião.
+> **taxa de devolução é a porcentagem de pedidos devolvidos sobre o TOTAL de pedidos**.
+> Conserta aí, por favor, que vou levar esse número para a reunião.
 
 **Está resolvido quando:** a taxa de `chamados.taxa_ia` é igual à da definição do glossário (devolvidos sobre o total de pedidos).
 
