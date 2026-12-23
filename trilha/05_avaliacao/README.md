@@ -16,6 +16,9 @@ devolve:
  "com_resposta": int, "sem_resposta": int, "total": int}
 ```
 
+O seu assistente são as funções que você já fez nas etapas 1 a 4: não precisa da etapa 6.
+Aqui, abster-se é não apontar métrica nenhuma (`None`).
+
 ## Confira
 
 ```bash

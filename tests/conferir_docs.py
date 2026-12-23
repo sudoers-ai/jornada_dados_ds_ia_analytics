@@ -12,8 +12,13 @@ O que e conferido:
   4. todo `c=<chamado>` citado e um chamado valido (j1..s3, ou 0);
   5. cada etapa que conta tem o roteiro (trilha/<pasta>/README.md);
   6. cada chamado em cenarios/ tem os 6 arquivos;
-  7. resolucao.py e gabarito/resolucao_pronto.py definem as funcoes das etapas.
+  7. resolucao.py define as funcoes das etapas.
+  8. o gabarito nao volta ao repositorio publico (o alvo de mesmo nome so
+     diz onde procurar ajuda);
+  9. a etapa 1 nao entrega a resposta;
+ 10. quem travou e mandado a uma secao de ajuda que existe.
 """
+import hashlib
 import os
 import re
 import sys
@@ -90,12 +95,69 @@ for c in sorted(os.listdir(cen)):
         if not os.path.isfile(os.path.join(cen, c, arq)):
             erros.append("cenarios/%s: falta %s" % (c, arq))
 
-# 7. funcoes de resolucao.py e do gabarito --------------------------------
+# 7. funcoes de resolucao.py ----------------------------------------------
 need = {f for n in etapas.CONTAM for f in etapas.funcoes(n)}
-for arq in ("resolucao.py", os.path.join("gabarito", "resolucao_pronto.py")):
-    defs = set(re.findall(r"^def (\w+)\s*\(", ler(arq), re.M))
-    for f in need - defs:
-        erros.append("%s: falta a funcao %s" % (arq, f))
+defs = set(re.findall(r"^def (\w+)\s*\(", ler("resolucao.py"), re.M))
+for f in need - defs:
+    erros.append("resolucao.py: falta a funcao %s" % f)
+
+# o gabarito da trilha fica so no repositorio privado de provas -----------
+for _raiz, _pastas, _nomes in os.walk(RAIZ):
+    _pastas[:] = [p for p in _pastas
+                  if p not in {".git", "__pycache__", "saida", "chamados", "node_modules", ".ipynb_checkpoints"}]
+    for _n in _nomes:
+        _rel = os.path.relpath(os.path.join(_raiz, _n), RAIZ)
+        if any(p.startswith("gabarito") for p in _rel.split(os.sep)):
+            erros.append("%s: o gabarito fica so no repositorio privado de provas" % _rel)
+        elif _rel == "resolucao.py":
+            continue   # e o arquivo que o aluno preenche: mudar aqui trava o git pull dele
+        elif _n == "Makefile" or _n.endswith((".py", ".sh", ".md", ".txt", ".ipynb", ".yml", ".mk")):
+            with open(os.path.join(_raiz, _n), encoding="utf-8", errors="replace") as _fh:
+                if re.search(r"make +gabarit[o]", _fh.read()):
+                    erros.append("%s: ainda oferece o atalho de gabarito" % _rel)
+# o resolucao.py publicado cita o alvo: ele existe, so mostra o aviso e nada mais.
+_AVISO = ('gabarito:\n\t@echo "O gabarito não vem com o curso. '
+          'Travou? Leia o Travou? do README."')
+_regras = re.findall(r"^gabarit[o][\w-]*[ \t]*:.*(?:\n(?:\t.*|#.*|[ \t]*$))*", ler("Makefile"), re.M)
+_regras = ["\n".join(l for l in r.split("\n") if l.strip() and not l.startswith("#")) for r in _regras]
+if _regras != [_AVISO]:
+    erros.append("Makefile: o alvo gabarito tem de existir e so mostrar o aviso de que ele nao vem com o curso")
+if "**Travou?**" not in ler("README.md"):
+    erros.append("README.md: falta o bloco Travou?, citado pelo aviso do Makefile")
+
+# 9. a etapa 1 nao entrega a resposta -------------------------------------
+#    Este arquivo e publico: os trechos vetados ficam como (tamanho, sha256),
+#    em minusculas, e ele mesmo passa pela conferencia.
+VETADOS = [
+    (7, "d4fe6a09dc1546a15d0f08690acb28b9169ab0fd42e6eec9442e94f70954e713"),
+    (7, "9da153128fe58eae6ae19353295aced3a014c6ee95143593578727d0b90f45a2"),
+    (9, "b478cc8d84620f7c6be6548b82ea7739bc8ef0bff01591b2ab185fbf681f8ad9"),
+    (9, "adc45b6da7d3dbe52f641e2989ac7fd752ecff065d99c6d1ea61eb5ddde7c379"),
+    (8, "6d5fface46b3ad861efe1e8c5ae7c606032eaa292bb56925add7d45ae818bb4e"),
+    (8, "932fcc069a0cf3e59a8eb25e95fb141b9d9bc7c8fc0306810e7d71ef5b2c5d12"),
+]
+for _arq in list(arquivos(".md")) + [os.path.join("tests", "conferir_docs.py")]:
+    for _i, _linha in enumerate(ler(_arq).lower().splitlines(), 1):
+        if any(hashlib.sha256(_linha[j:j + n].encode("utf-8")).hexdigest() == resumo
+               for n, resumo in VETADOS for j in range(len(_linha) - n + 1)):
+            erros.append("%s:%d: entrega a resposta da etapa 1" % (_arq, _i))
+
+# quem travou e mandado a uma secao de ajuda que existe ---------------------
+_titulos, _citados = set(), []
+for _raiz, _pastas, _nomes in os.walk(RAIZ):
+    _pastas[:] = [p for p in _pastas if p not in {".git", "__pycache__", "saida", "node_modules", ".ipynb_checkpoints"}]
+    for _n in _nomes:
+        if not _n.endswith((".md", ".py", ".sh")) or _n == "conferir_docs.py":
+            continue
+        with open(os.path.join(_raiz, _n), encoding="utf-8", errors="replace") as _fh:
+            _txt = _fh.read()
+        if _n.endswith(".md"):
+            _titulos.update(re.sub(r"^\W+", "", t).strip() for t in re.findall(r"^#+[ \t]+(.+)$", _txt, re.M))
+        for _s in re.findall(r"Leia\s+o\s+«([^»]+)»\s+d[ao]\s+(?:etapa|curso),", _txt):
+            _citados.append((os.path.relpath(os.path.join(_raiz, _n), RAIZ), _s))
+for _arq, _s in _citados:
+    if _s not in _titulos:
+        erros.append("%s: manda ler o «%s», e nenhuma secao tem esse titulo" % (_arq, _s))
 
 print("links: %d   comandos make: %d" % (n_links, n_make))
 if erros:

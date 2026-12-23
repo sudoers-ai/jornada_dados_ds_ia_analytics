@@ -4,8 +4,9 @@
 alguns segundos. A conferência de uma etapa faz várias perguntas, então pode levar
 um minuto. Não é erro.
 
-**`make subir` travou baixando o modelo.** O primeiro `subir` baixa ~1 GB de modelo.
-Em conexão lenta, demora. Deixe terminar; ele não repete o que já baixou.
+**`make instalar` demora na primeira vez.** São as imagens: cerca de 4,4 GB de
+download (uns 9 GB em disco), já com o modelo de IA dentro. Em conexão lenta, demora.
+Deixe terminar; ele não repete o que já baixou.
 
 **A resposta da IA mudou de uma vez para a outra.** Para a trilha, o que conta não é
 o texto: é a métrica escolhida e o número do glossário, que saem iguais (temperatura

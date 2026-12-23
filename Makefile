@@ -15,7 +15,10 @@ NO_JUPYTER := $(DC) exec -T jupyter
 export UID := $(shell id -u)
 export GID := $(shell id -g)
 
+# (o aviso do gabarito nao escreve em arquivo nenhum, nem cria o .env)
+ifneq ($(MAKECMDGOALS),gabarito)
 $(shell [ -f .env ] || cp .env.example .env 2>/dev/null)
+endif
 -include .env
 export PORTA_POSTGRES PORTA_JUPYTER PORTA_OLLAMA
 
@@ -30,8 +33,8 @@ LIGA_CMD_MOMENTO    = $(DC) exec -T postgres psql -tAqX -U sudoers -d liga_sudoe
 include liga.mk
 
 .PHONY: ajuda verificar subir carregar status derruba limpar logs consertar diagnostico \
-        jupyter psql sql conferir gabarito testar-trilha verificar-modelos \
-        cenario dica cenarios testar-cenarios testar-docs testar-sem-solucao testar-com-solucao
+        jupyter psql sql conferir testar-trilha verificar-modelos \
+        cenario dica cenarios testar-cenarios testar-docs testar-sem-solucao testar-com-solucao gabarito
 
 ajuda:  ## mostra esta ajuda
 	@echo ""
@@ -109,9 +112,9 @@ conferir:    ## fiz certo? uma etapa (e=3) ou um chamado (c=j1)
 	   echo "uso: make conferir e=N  (etapa 0 a 6)  ou  make conferir c=j1  (um chamado)"; \
 	 fi
 
-gabarito:    ## escreve a resposta pronta de uma etapa em resolucao.py (make gabarito e=1)
-	@test -n "$(e)" || (echo "uso: make gabarito e=N   (N de 1 a 6)" && exit 1)
-	@$(NO_JUPYTER) python -m liga.gabarito $(e)
+# o resolucao.py cita este alvo; sem "##" para nao aparecer no make ajuda
+gabarito:
+	@echo "O gabarito não vem com o curso. Travou? Leia o Travou? do README."
 
 # ---------------------------------------------------------------- chamados do dia a dia
 cenario:     ## abre um chamado do dia a dia (make cenario c=j1); c=0 desfaz os abertos
@@ -125,9 +128,10 @@ dica:        ## a proxima dica de um chamado (make dica c=j1)
 cenarios:    ## os chamados do dia a dia: abertos, resolvidos e as dicas vistas
 	@bash scripts/cenario.sh listar
 
-testar-trilha: ## (manutencao) em branco reprova, com o gabarito passa
+testar-trilha: ## (manutencao) em branco reprova, com a trilha privada passa (SOLUCOES=<pasta>)
+	@test -n "$(SOLUCOES)" || { echo "uso: make testar-trilha SOLUCOES=<pasta>"; exit 1; }
 	@bash scripts/esperar.sh
-	@$(NO_JUPYTER) python tests/testar_trilha.py $(args)
+	@bash scripts/trilha_privada.sh "$(SOLUCOES)" $(NO_JUPYTER) python tests/testar_trilha.py $(args)
 
 testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA testa as solucoes
 	@bash scripts/esperar.sh
@@ -137,6 +141,9 @@ testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA te
 testar-docs: ## (manutencao) confere links, comandos e a familia de imagens
 	@$(NO_JUPYTER) python tests/conferir_docs.py
 	@python3 checar_familia.py .
+	@python3 tests/test_travou_antes.py
+	@python3 tests/test_arquivos_do_aluno.py
+	@python3 tests/test_aviso_gabarito.py
 	@$(MAKE) --no-print-directory conferir-videos
 
 testar-sem-solucao: subir ## (prova publica) etapas e chamados reprovam sem solucao + docs

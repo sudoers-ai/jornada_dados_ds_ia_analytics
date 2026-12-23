@@ -20,7 +20,7 @@ chamados ficam no schema `chamados`.
 
 ## As regras
 
-* **Nenhum atalho resolve.** `make gabarito` e `make carregar` não fecham chamado.
+* **Nenhum atalho resolve.** `make carregar` não fecha chamado.
 * **Só vale com o chamado aberto:** o `conferir` recusa quando o problema não foi criado.
 * **A conferência refaz a conta** a partir do DW e do glossário — nunca do texto da IA.
 * **O guarda** (`cenarios/guarda.sql`) reprova quem "resolve" mexendo no DW ou no glossário.

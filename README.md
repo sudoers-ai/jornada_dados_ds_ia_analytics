@@ -31,8 +31,8 @@ para confiar: que ancora a resposta nas fontes, respeita quem pergunta e sabe di
 | **Avaliação** | "Dá para confiar? Quanto ela acerta, cita e recusa?" |
 | **Abstenção** | "Quando a resposta certa é 'não sei'?" |
 
-> A lição medida com o modelo pequeno: pedir **SQL livre** a ele é instável (erra ~1 em
-> 3). O caminho confiável é a IA **escolher a métrica do glossário** e rodar a
+> A lição medida com o modelo pequeno: pedir **SQL livre** a ele erra na maioria das
+> vezes. O caminho confiável é a IA **escolher a métrica do glossário** e rodar a
 > **fórmula de referência** dela. Ver [docs/avaliacao.md](./docs/avaliacao.md).
 
 ---
@@ -45,7 +45,7 @@ para confiar: que ancora a resposta nas fontes, respeita quem pergunta e sabe di
 2. **Toda etapa termina com uma prova.** `make conferir e=N` roda a sua função e
    compara com a referência **determinística** (o número do glossário, o indicador
    certo) — nunca com o texto livre da IA.
-3. **Travou?** `make gabarito e=N` escreve a resposta pronta em `resolucao.py`.
+3. 🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Perguntas frequentes» do curso, rode `make conferir e=N` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 4. **Dois comandos dizem onde você está:** `make status` e `make conferir e=N`.
 5. **Depois da trilha,** os chamados do dia a dia: `make cenarios`.
 
@@ -55,7 +55,7 @@ para confiar: que ancora a resposta nas fontes, respeita quem pergunta e sabe di
 
 * [ ] **Docker** e **Docker Compose v2**
 * [ ] **`make`**
-* [ ] ~4 GB de RAM livres e ~10 GB de disco (a IA local usa ~1,5 GB; as imagens da família baixam uma vez só)
+* [ ] ~4 GB de RAM livres e ~10 GB de disco (a IA local usa ~1,7 GB; as imagens da família baixam uma vez só)
 * [ ] Um navegador (o JupyterLab abre nele)
 
 > Você não precisa instalar Python, Jupyter nem PostgreSQL, e **nem uma chave de API**:
@@ -146,7 +146,7 @@ Você preenche as funções em `resolucao.py`. As seis etapas contam para a nota
 | 5 | [A avaliação](./trilha/05_avaliacao/README.md) | a régua de acerto, fidelidade e recusa | as medidas batem |
 | 6 | [Abstenção](./trilha/06_abstencao/README.md) | o "não sei" quando não há métrica | a pergunta sem dado recebe recusa |
 
-Conferir uma etapa: `make conferir e=1` (de 1 a 6). Resposta pronta: `make gabarito e=1`.
+Conferir uma etapa: `make conferir e=1` (de 1 a 6).
 
 ---
 
